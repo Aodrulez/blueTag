@@ -1,0 +1,22 @@
+; 8N1 on any pin, eight clocks per bit
+
+.program uart_any_tx
+.side_set 1 opt
+    pull       side 1 [7]   ; stop bit, or idle
+    set x, 7   side 0 [7]   ; start bit
+bitloop:
+    out pins, 1
+    jmp x-- bitloop   [6]
+
+.program uart_any_rx
+start:
+    wait 0 pin 0
+    set x, 7    [10]        ; to the middle of the first data bit
+bitloop:
+    in pins, 1
+    jmp x-- bitloop [6]
+    jmp pin good
+    wait 1 pin 0            ; no stop bit, drop it and wait for the idle line
+    jmp start
+good:
+    push noblock
