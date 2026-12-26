@@ -189,7 +189,8 @@ void openocdModeProcessCommands(void)
                 case CMD_RESET_BLUETAG: // return to terminal
                     putchar(1);
                     openocdModeSendVersion();
-                    break;
+                    fflush(stdout);
+                    return;
 
                 default:
                     if ((command >> 5) & 0b010) 
@@ -231,4 +232,5 @@ void initOpenocdMode(uint ocdJTCK,uint ocdJTMS,uint ocdJTDI,uint ocdJTDO,uint oc
     stdio_set_translate_crlf(&stdio_usb, false);
     openocdModeInitPins();
     openocdModeProcessCommands();
+    stdio_set_translate_crlf(&stdio_usb, true);
 }
