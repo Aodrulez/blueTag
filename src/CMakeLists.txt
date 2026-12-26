@@ -110,6 +110,10 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 
+# Linking tinyusb_device turns this off by default, but stdio has to serve USB
+target_compile_definitions(${PROJECT_NAME} PRIVATE PICO_STDIO_USB_ENABLE_IRQ_BACKGROUND_TASK=1
+    PICO_STDIO_USB_TASK_INTERVAL_US=50)
+
 # Create map/bin/hex/uf2 files
 pico_add_extra_outputs(${PROJECT_NAME})
 

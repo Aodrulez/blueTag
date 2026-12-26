@@ -187,6 +187,12 @@ void core1_entry(void) {
 
   if (usbMode == USB_MODE_DEFAULT || usbMode == USB_MODE_UART ) {
     while (1) {
+      // TinyUSB must not run on both cores at once. Outside USB-to-Serial mode
+      // stdio on core 0 looks after it, and the received data is meant for stdin.
+      if (usbMode != USB_MODE_UART) {
+        sleep_us(10);
+        continue;
+      }
       tud_task();
       if (tud_ready()) {
         usb_cdc_process(0);
