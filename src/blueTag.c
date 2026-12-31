@@ -1290,14 +1290,13 @@ int main()
                 printf(" Connect blueTag's '3V3 Out' pin to the target UART's 'VCC' pin only if the target%s", EOL); 
                 printf("       isn't externally powered%s%s", EOL, EOL); 
 
-                usbMode = USB_MODE_UART;
                 resetUART();
                 fflush(stdout);
                 busyLoop(USB_HOST_RECOGNISE_TIME);
-                usbMode = USB_MODE_UART;
                 stdio_set_driver_enabled(&stdio_usb, false);
 
                 stdio_usb_deinit();
+                usbMode = USB_MODE_UART;        // from here on core 1 looks after USB
                 uartMode();
                 break;
 

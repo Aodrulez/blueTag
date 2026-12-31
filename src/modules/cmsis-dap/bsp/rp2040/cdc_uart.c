@@ -23,6 +23,7 @@
  *
  */
 
+#include "pico/bootrom.h"
 #include <pico/stdlib.h>
 #include "tusb.h"
 #include "picoprobe_config.h"
@@ -71,5 +72,10 @@ void tud_cdc_line_coding_cb(uint8_t itf, cdc_line_coding_t const* line_coding) {
     if (usbMode == USB_MODE_CMSISDAP)
     {
         uart_init(PICOPROBE_UART_INTERFACE, line_coding->bit_rate);
+    }
+    else if (usbMode == USB_MODE_DEFAULT && line_coding->bit_rate == 1200)
+    {
+        // starts the boot loader, as with other firmware for the Pico
+        reset_usb_boot(0, 0);
     }
 }

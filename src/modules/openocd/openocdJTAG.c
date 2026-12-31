@@ -58,7 +58,9 @@ static void openocdModeJTAGAnswer(unsigned char *buf, unsigned int len) {
 	}
 }
 
-void tapShiftRain(uint8_t *in_buf, uint16_t end_cnt) {
+// Shifts and puts the answer into out_buf, returns its length
+static uint16_t tapShiftRain(uint8_t *in_buf, uint16_t end_cnt, uint8_t *out_buf) {
+    uint16_t out_cnt = 0;
     uint16_t buf_off = 0;
     uint8_t output_byte = 0;
     uint8_t bit_index = 0;
@@ -90,12 +92,12 @@ void tapShiftRain(uint8_t *in_buf, uint16_t end_cnt) {
 
         // Output the completed byte
         if (bit_index == 8 || bit_cnt == end_cnt - 1) {
-            putchar(output_byte);
-            fflush(stdout);
+            out_buf[out_cnt++] = output_byte;
             output_byte = 0;  // Reset for the next byte
             bit_index = 0;
         }
     }
+    return out_cnt;
 }
 
 
@@ -177,10 +179,10 @@ void openocdModeJTAG(uint ocdJTCK,uint ocdJTMS,uint ocdJTDI,uint ocdJTDO)
                 }
 
                 buf[0] = CMD_TAP_SHIFT;
-                buf[1] = inByte;
-                buf[2] = inByte2;
-                openocdModeJTAGAnswer(buf, 3);
-                tapShiftRain(dataBuffer, numSequences);
+                buf[1] = numSequences >> 8;
+                buf[2] = numSequences & 0xff;
+                // in one piece, one USB transfer per byte would be slow
+                fwrite(buf, 1, 3 + tapShiftRain(dataBuffer, numSequences, buf + 3), stdout);
                 break;
  
             default:
