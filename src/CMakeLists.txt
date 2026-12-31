@@ -73,6 +73,7 @@ add_executable(${PROJECT_NAME}
     blueTag.c
     usbDescriptors.c
     modules/usb2serial/uartBridge.c
+    modules/uart/uartScan.c
     modules/flashProgrammer/serProg.c
     modules/openocd/openocdHandler.c
     modules/openocd/openocdJTAG.c
@@ -88,6 +89,7 @@ add_executable(${PROJECT_NAME}
 
 include_directories( ./
     modules/usb2serial
+    modules/uart
     modules/flashProgrammer
     modules/openocd
     modules/cmsis-dap/
@@ -102,6 +104,7 @@ target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     hardware_flash
     hardware_spi
+    hardware_pio
 	pico_multicore
     pico_rand
     pico_stdio_usb
@@ -113,6 +116,8 @@ target_link_libraries(${PROJECT_NAME}
 # Linking tinyusb_device turns this off by default, but stdio has to serve USB
 target_compile_definitions(${PROJECT_NAME} PRIVATE PICO_STDIO_USB_ENABLE_IRQ_BACKGROUND_TASK=1
     PICO_STDIO_USB_TASK_INTERVAL_US=50)
+
+pico_generate_pio_header(${PROJECT_NAME} ${CMAKE_CURRENT_LIST_DIR}/modules/uart/uart.pio)
 
 # Create map/bin/hex/uf2 files
 pico_add_extra_outputs(${PROJECT_NAME})

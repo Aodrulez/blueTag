@@ -6,6 +6,7 @@ JTAGulator alternative & a hardware hacker's multi-tool for RP2040 microcontroll
 
 ## Features
 - Detects JTAG & SWD debug pinout (JTAGulator function)  
+- Finds the TXD pin and baud rate of a UART & opens a terminal on any pins  
 - Functions as a USB-to-Serial adapter  
 - Reads & writes flash ICs with Flashrom  
 - Supports OpenOCD with JTAG & SWD modes (BusPirate protocol)  

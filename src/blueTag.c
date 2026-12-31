@@ -30,6 +30,7 @@
             https://github.com/raspberrypi/debugprobe
 */
 
+#include "uartScan.h"
 #include "blueTag.h"
 
 const char *banner=R"banner(
@@ -129,7 +130,9 @@ void showMenu(void)
     printf(OFF);
     printf("     \"p\" = Toggle 'pin pulsing' setting (Default:OFF)%s", EOL);
     printf("     \"j\" = Perform JTAG pinout scan%s", EOL);
-    printf("     \"s\" = Perform SWD pinout scan%s%s", EOL, EOL);
+    printf("     \"s\" = Perform SWD pinout scan%s", EOL);
+    printf("     \"u\" = Find UART TXD pin and baud rate%s", EOL);
+    printf("     \"t\" = Open a terminal on any UART pins%s%s", EOL, EOL);
     printf(BOLD);
     printf("  [ Hardware modes ]%s%s", EOL, EOL);
     printf(OFF);
@@ -1240,6 +1243,14 @@ int main()
 
             case 's':
                 swdScan();
+                break;
+
+            case 'u':
+                uartScan();
+                break;
+
+            case 't':
+                uartTerminal();
                 break;
 
             case 'p':
